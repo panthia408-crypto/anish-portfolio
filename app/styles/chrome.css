@@ -149,6 +149,55 @@
   color: var(--ink);
 }
 
+.site-footer__elsewhere {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Social links as brand marks: outlined squares that fill with the accent on hover. */
+.site-footer__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.site-footer__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-ui) var(--ease);
+}
+
+.site-footer__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.site-footer__icon .site-footer__mail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.site-footer__icon:hover,
+.site-footer__icon:focus-visible {
+  color: var(--on-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;

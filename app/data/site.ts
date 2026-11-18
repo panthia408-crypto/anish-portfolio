@@ -7,7 +7,7 @@ export const site = {
   city: "Kathmandu",
   degree: "B.E. Industrial Engineering",
   email: "panthia408@gmail.com",
-  status: "Final year project, learning AutoCAD MEP, looking for an HVAC or MEP internship.",
+  status: "Working on my final-year project, learning AutoCAD MEP, and looking for an HVAC/MEP internship.",
   availability: "available from 15 Mangsir (early December) for 3 to 5 months",
   cv: { href: "/files/Anish-Panthi-CV.pdf", size: "290 KB" },
   magazinePdf: { href: "/files/industrial-vision-vol11.pdf", size: "23 MB" },

@@ -9,9 +9,9 @@ import Section from "../ui/Section";
 export default function Publication() {
   return (
     <Section id="publication" number="02" label="Publication" title="Printed in Industrial Vision">
-      <div className="pieces grid">
+      <div className="pieces">
         {pieces.map((piece, index) => (
-          <Reveal key={piece.id} className={`piece piece--${index === 0 ? "lead" : "second"}`} index={index}>
+          <Reveal key={piece.id} className="piece" index={index}>
             <article>
               <Link href={`/blog#${piece.id}`} className="piece__link">
                 <Figure
@@ -20,7 +20,8 @@ export default function Publication() {
                   alt={piece.pages[0].alt}
                   width={piece.pages[0].width}
                   height={piece.pages[0].height}
-                  sizes="(min-width: 64rem) 24rem, 70vw"
+                  ratio="210 / 297"
+                  sizes="(min-width: 40rem) 17rem, 90vw"
                   animate="photo"
                 />
                 <p className="label piece__kind">{piece.kind}</p>
@@ -31,7 +32,7 @@ export default function Publication() {
             </article>
           </Reveal>
         ))}
-        <div className="pieces__more col-main">
+        <div className="pieces__more">
           <ArrowLink href="/blog">All publications</ArrowLink>
           <ArrowLink href={site.magazinePdf.href} external>
             Industrial Vision Vol. 11, full issue (PDF, {site.magazinePdf.size})

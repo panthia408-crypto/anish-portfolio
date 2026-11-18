@@ -37,6 +37,25 @@ export default function AboutBody() {
           <p className="lede">
             I&apos;m Anish, an Industrial Engineering student in my 8th semester at Thapathali Campus.
           </p>
+          <div className="about__beyond">
+            <p className="label about__beyond-label">Beyond my studies</p>
+            <p>
+              Beyond my academic studies, I have been involved in engineering research, student leadership, and
+              technical publication. My final-year research explores the potential of omnidirectional wind turbines
+              as a renewable energy solution for urban environments, investigating how{" "}
+              <mark className="about__mark">vent area and vent ratio</mark> influence power generation. I have also
+              served SOIES Nepal for two years, first as <mark className="about__mark">Joint Secretary</mark> and
+              later as <mark className="about__mark">President</mark>, contributing to student engagement and
+              organizational development. Another significant experience was coordinating and designing{" "}
+              <mark className="about__mark">Industrial Vision Vol. 11</mark>, managing its visual design and
+              publication process from cover to print using Adobe InDesign and Photoshop.
+            </p>
+            <ul className="about__beyond-tags mono" aria-label="In short">
+              <li>Research</li>
+              <li>Leadership</li>
+              <li>Publication</li>
+            </ul>
+          </div>
           <p>
             When something breaks, you don&apos;t patch the surface. You find the root cause and fix that.
             I&apos;ve carried that way of thinking into every room I&apos;ve been in, including the National

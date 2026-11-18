@@ -9,82 +9,6 @@
   isolation: isolate;
 }
 
-/* Backdrop: the blueprint grid, and with a mouse a brighter patch and a crosshair that follow it */
-
-.hero-sheet__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-sheet__grid-bg,
-.hero-sheet__spot,
-.hero-sheet__cross {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-sheet__grid-bg {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:
-    120px 120px,
-    120px 120px,
-    24px 24px,
-    24px 24px;
-  background-position: -1px -1px;
-  mask-image: radial-gradient(ellipse 90% 80% at 25% 10%, #000 35%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 25% 10%, #000 35%, transparent 80%);
-}
-
-.hero-sheet__spot {
-  background-image:
-    linear-gradient(var(--grid-strong) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
-  mask-image: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), #000, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), #000, transparent 72%);
-  opacity: 0;
-  transition: opacity 500ms var(--ease);
-}
-
-.hero-sheet__cross {
-  opacity: 0;
-  transition: opacity 500ms var(--ease);
-}
-
-.hero-sheet__cross::before,
-.hero-sheet__cross::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: var(--cross);
-}
-
-.hero-sheet__cross::before {
-  right: 0;
-  height: 1px;
-  transform: translateY(var(--my, 0));
-}
-
-.hero-sheet__cross::after {
-  bottom: 0;
-  width: 1px;
-  transform: translateX(var(--mx, 0));
-}
-
-.hero-sheet__backdrop.is-lit .hero-sheet__spot,
-.hero-sheet__backdrop.is-lit .hero-sheet__cross {
-  opacity: 1;
-}
-
 .hero-sheet__layout {
   row-gap: var(--space-5);
   align-items: start;
@@ -270,31 +194,53 @@
   display: block;
 }
 
-.glyph--tally {
-  width: min(100%, 9.5rem);
-  height: 2rem;
-  overflow: visible;
+
+
+
+
+
+/* The SOIES seal: the logo is a mask, so it takes the ink colour and can be swept in. */
+.glyph--soies {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
-.glyph--tally g {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.glyph--soies__seal {
+  position: absolute;
+  inset: 4px;
+  background: var(--ink);
+  -webkit-mask:
+    url("/images/soies-logo.svg") center / contain no-repeat,
+    conic-gradient(#000 var(--sweep), transparent 0);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("/images/soies-logo.svg") center / contain no-repeat intersect,
+    conic-gradient(#000 var(--sweep), transparent 0);
+  transition: background-color var(--dur-ui) var(--ease);
 }
 
-.glyph--tally line {
-  stroke: currentColor;
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.glyph--soies__orbit {
+  position: absolute;
+  inset: -3px;
+  border: 1px dashed var(--pencil);
+  border-radius: 50%;
 }
 
-.glyph--tally g:nth-child(5n) line {
-  stroke: var(--ink);
+.glyph--soies__orbit::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.glyph--tally g:last-child line {
-  stroke: var(--accent);
+.hero-fact:hover .glyph--soies__seal,
+.hero-fact:focus-visible .glyph--soies__seal {
+  background: var(--accent);
 }
 
 .glyph--cover {
@@ -406,8 +352,17 @@
 }
 
 @media (min-width: 64rem) {
+  /* The text runs right up to the portrait column, so there is no empty strip between them. */
   .hero-sheet__text {
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 8;
+  }
+
+  .hero-sheet__lede {
+    max-width: 44ch;
+  }
+
+  .hero-sheet__status {
+    max-width: 60ch;
   }
 
   .hero-sheet__portrait {
@@ -492,13 +447,19 @@
     animation-delay: 240ms;
   }
 
-  .glyph--tally line {
-    animation: tick-rise 500ms var(--ease-out) calc(500ms + var(--t, 0) * 28ms) both;
+
+
+  .glyph--soies__seal {
+    animation: seal-sweep 1400ms var(--ease-out) 500ms both;
   }
 
-  .hero-fact:hover .glyph--tally g,
-  .hero-fact:focus-visible .glyph--tally g {
-    animation: tick-wave 700ms var(--ease) calc(var(--t, 0) * 18ms);
+  .glyph--soies__orbit {
+    animation: spin 14s linear infinite;
+  }
+
+  .hero-fact:hover .glyph--soies__orbit,
+  .hero-fact:focus-visible .glyph--soies__orbit {
+    animation-duration: 2.4s;
   }
 
   .glyph__rotor {
@@ -541,15 +502,19 @@
   }
 }
 
-@keyframes tick-rise {
-  from {
-    transform: scaleY(0);
-  }
+
+
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
 }
 
-@keyframes tick-wave {
-  40% {
-    transform: scaleY(0.35);
+/* The seal is uncovered by a hand sweeping once round the clock. */
+@keyframes seal-sweep {
+  from {
+    --sweep: 0deg;
+    opacity: 0.2;
   }
 }
 
@@ -577,58 +542,19 @@
   }
 }
 
-/* Small outlined buttons: pause the belt, shuffle the gallery */
-
-.control-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  padding: 0 var(--space-4);
-  background: none;
-  border: var(--hairline);
-  border-radius: var(--radius);
-  color: var(--graphite);
-  cursor: pointer;
-  transition:
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
-}
-
-.control-button:hover {
-  color: var(--ink);
-  border-color: var(--pencil);
-}
-
-.control-button__pause {
-  width: 8px;
-  height: 10px;
-  border-inline: 3px solid currentColor;
-}
-
-.control-button__play {
-  width: 0;
-  height: 0;
-  border-left: 8px solid currentColor;
-  border-block: 5px solid transparent;
-}
-
-.control-button__dice {
-  width: 11px;
-  height: 11px;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-  background:
-    radial-gradient(circle, currentColor 1.1px, transparent 1.5px) 25% 25% / 4px 4px no-repeat,
-    radial-gradient(circle, currentColor 1.1px, transparent 1.5px) 75% 75% / 4px 4px no-repeat;
-}
-
 /* Work: the belt runs the full width of the page under the section heading */
 
+/* Two rows running opposite ways. Their ends bend toward each other (WorkBelt), so they read as one loop. */
+.belts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .belt {
-  --belt-h: clamp(15rem, 11rem + 14vw, 24rem);
-  --belt-gap: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
-  --fade: clamp(1rem, 5vw, 5rem);
+  --belt-h: clamp(8rem, 5.5rem + 7vw, 12rem);
+  --belt-gap: clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
+  --fade: clamp(2.5rem, 12vw, 14rem);
   position: relative;
   overflow-x: auto;
   scrollbar-width: none;
@@ -673,7 +599,14 @@
 
 .belt__item {
   flex: none;
-  padding-right: var(--belt-gap);
+  /* --belt-extra spaces the cards out when a row has too few to fill the screen (WorkBelt). */
+  padding-right: calc(var(--belt-gap) + var(--belt-extra, 0px));
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+.belt--bottom .belt__item {
+  transform-origin: 50% 60%;
 }
 
 .belt__card {
@@ -758,12 +691,13 @@
 
 .belt__meta {
   color: var(--graphite);
-  font-size: var(--step--2);
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
 }
 
 .belt__title {
-  font-size: var(--step-1);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
   line-height: 1.2;
   transition: color var(--dur-fast) var(--ease);
 }
@@ -778,54 +712,70 @@
   }
 }
 
-.belt__controls {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-3);
-}
-
-/* Publication */
+/* Publication: two printed pages, centred and the same size, resting at a slight angle like sheets on a desk.
+   Pointing at one straightens it and lifts it off the stack. */
 
 .pieces {
-  row-gap: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) clamp(var(--space-6), 6vw, var(--space-9));
 }
 
 .piece {
-  grid-column: 1 / -1;
+  width: min(100%, 16.5rem);
+  text-align: center;
 }
 
-.piece .figure {
-  max-width: 70%;
+.piece:nth-child(2) {
+  --tilt: 2.2deg;
 }
 
 .piece__link {
   display: block;
 }
 
-/* Printed pages: a soft shadow under the sheet, and it lifts a little when you point at it. */
-.piece__page .figure__plate {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.06),
-    0 14px 28px -18px rgb(0 0 0 / 0.45);
-  transition:
-    transform 600ms var(--ease-out),
-    box-shadow 600ms var(--ease-out);
+.piece__page {
+  --tilt: -2.2deg;
+  perspective: 900px;
 }
 
-.piece__link:hover .piece__page .figure__plate {
-  transform: translateY(-6px);
+.piece:nth-child(2) .piece__page {
+  --tilt: 2.2deg;
+}
+
+/* A second sheet peeks out behind each page. */
+.piece__page .figure__plate {
+  transform: rotate(var(--tilt));
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.06),
-    0 24px 36px -20px rgb(0 0 0 / 0.5);
+    7px 7px 0 -1px var(--paper-raised),
+    7px 7px 0 0 var(--rule),
+    0 18px 30px -18px rgb(0 0 0 / 0.55);
+  transition:
+    transform 700ms var(--ease-out),
+    box-shadow 700ms var(--ease-out);
+}
+
+.piece__page .figure__marks {
+  display: none;
+}
+
+.piece__link:hover .piece__page .figure__plate,
+.piece__link:focus-visible .piece__page .figure__plate {
+  transform: rotate(0deg) translateY(-10px) scale(1.03);
+  box-shadow:
+    2px 2px 0 -1px var(--paper-raised),
+    2px 2px 0 0 var(--rule),
+    0 30px 40px -22px rgb(0 0 0 / 0.6);
 }
 
 .piece__kind {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .piece__title {
   margin-top: var(--space-2);
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   transition: color var(--dur-fast) var(--ease);
 }
 
@@ -834,123 +784,246 @@
 }
 
 .piece__summary {
-  margin-top: var(--space-3);
-  max-width: 52ch;
+  margin: var(--space-3) auto 0;
+  max-width: 34ch;
+  font-size: var(--step--1);
+  color: var(--graphite);
 }
 
 .piece__credit {
   margin-top: var(--space-3);
-  color: var(--graphite);
+  font-size: var(--step--2);
+  color: var(--pencil);
 }
 
 .pieces__more {
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-4) var(--space-6);
 }
 
-@media (min-width: 40rem) {
-  .piece--lead {
-    grid-column: 1 / span 5;
-  }
-
-  .piece--second {
-    grid-column: 6 / -1;
-    margin-top: var(--space-9);
-  }
-
-  .piece .figure {
-    max-width: none;
+/* On the way in, each page drops onto the desk and settles at its angle. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready .piece.is-in .piece__page .figure__plate {
+    animation: page-drop 1100ms var(--ease-out) calc(var(--i, 0) * 160ms) backwards;
   }
 }
 
-@media (min-width: 64rem) {
-  .piece--lead {
-    grid-column: 4 / span 5;
-  }
-
-  .piece--second {
-    grid-column: 10 / -1;
+@keyframes page-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) rotate(calc(var(--tilt) * -3));
   }
 }
 
-/* Gallery: six photos, a random mix on each visit. Wide and narrow tiles swap sides row by row. */
+/* Gallery, "Beyond classroom": a contact sheet. Every frame is the same size and numbered, so hundreds of
+   photos get equal weight. Frames sit on one plate divided by hairlines; each develops from grey as it
+   arrives, and pointing at one zooms inside its frame. */
 
-.gallery {
+.sheet {
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+
+.sheet__edge {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.sheet__edge span:last-child {
+  color: var(--accent);
+}
+
+/* The hairlines are the plate showing through 1px gaps. */
+.sheet__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
 }
 
-.gallery__tile {
+.sheet__cell {
   position: relative;
+  aspect-ratio: 1;
+  background: var(--paper);
+}
+
+/* Filler frames complete the last row (a multiple of six also fills the 2- and 3-column sheets). */
+.sheet__cell--empty {
+  background: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 8px), var(--paper);
+}
+
+.sheet__frame {
+  position: absolute;
+  inset: 0;
   display: block;
-  overflow: hidden;
   padding: 0;
   border: 0;
-  background: var(--plate-photo);
+  background: none;
   cursor: zoom-in;
+  overflow: hidden;
 }
 
-.gallery__tile--wide {
-  grid-column: span 2;
-  aspect-ratio: 16 / 10;
-}
-
-.gallery__tile--narrow {
-  aspect-ratio: 4 / 5;
-}
-
-/* On phones the last narrow tile would sit alone, so it takes the full row. */
-.gallery__tile--narrow:last-child {
-  grid-column: span 2;
-  aspect-ratio: 16 / 10;
-}
-
-.gallery__tile img {
-  object-fit: cover;
-  transition: transform 1200ms var(--ease-out);
-}
-
-.gallery__tile:hover img,
-.gallery__tile:focus-visible img {
-  transform: scale(1.04);
-}
-
-.gallery__tile:focus-visible {
-  outline-offset: 2px;
-}
-
-.gallery__caption {
+.sheet__photo {
   position: absolute;
+  inset: 0;
+  background: var(--plate-photo);
+}
+
+.sheet__photo img {
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+/* The accent frame is drawn inside the cell so it stays crisp against the hairlines. */
+.sheet__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease);
+  pointer-events: none;
+}
+
+.sheet__num {
+  position: absolute;
+  top: var(--space-2);
   left: var(--space-2);
-  right: var(--space-2);
-  bottom: var(--space-2);
-  width: fit-content;
-  max-width: calc(100% - 2 * var(--space-2));
-  padding: var(--space-1) var(--space-2);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--step--2);
+  z-index: 1;
+  padding: 3px 5px;
+  background: rgb(10 12 14 / 0.62);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #f4f5f2;
+  transition: background-color var(--dur-ui) var(--ease);
+}
+
+.sheet__frame:hover .sheet__num,
+.sheet__frame:focus-visible .sheet__num {
+  background: var(--accent);
+  color: #0f1114;
+}
+
+.sheet__cell--empty .sheet__num {
+  background: none;
+  color: var(--pencil);
+}
+
+.sheet__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: var(--space-6) var(--space-3) var(--space-3);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.82));
+  color: #f4f5f2;
+  font-size: 0.6875rem;
+  line-height: 1.4;
   text-align: left;
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(8px);
   transition:
     opacity var(--dur-ui) var(--ease),
-    transform var(--dur-ui) var(--ease);
+    transform 400ms var(--ease-out);
 }
 
-.gallery__tile:hover .gallery__caption,
-.gallery__tile:focus-visible .gallery__caption {
+.sheet__frame:focus-visible {
+  outline: none;
+}
+
+.sheet__frame:hover::after,
+.sheet__frame:focus-visible::after {
+  opacity: 1;
+}
+
+.sheet__frame:hover .sheet__photo img,
+.sheet__frame:focus-visible .sheet__photo img {
+  transform: scale(1.06);
+}
+
+.sheet__frame:hover .sheet__caption,
+.sheet__frame:focus-visible .sheet__caption {
   opacity: 1;
   transform: none;
 }
 
-/* No hover on touch screens, so the captions stay on. */
+/* Touch screens have no hover, so captions stay on. */
 @media (hover: none) {
-  .gallery__caption {
+  .sheet__caption {
     opacity: 1;
     transform: none;
+    padding-top: var(--space-5);
+  }
+}
+
+.sheet__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.sheet__more:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sheet__more span {
+  transition: transform var(--dur-ui) var(--ease);
+}
+
+.sheet__more:hover span {
+  transform: translateY(2px);
+}
+
+@media (min-width: 40rem) {
+  .sheet__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .sheet__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Developing: each frame comes up out of grey, in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet__photo {
+    animation: develop 1200ms var(--ease-out) calc(var(--i, 0) * 50ms) backwards;
+  }
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: grayscale(1) brightness(1.5);
+  }
+  50% {
+    opacity: 1;
   }
 }
 
@@ -1013,20 +1086,6 @@
 .gallery-filters__count {
   font-size: var(--step--2);
   opacity: 0.7;
-}
-
-@media (min-width: 40rem) {
-  .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  /* Each row is one wide tile and one narrow one; the wide tile sets the height. */
-  .gallery__tile--narrow,
-  .gallery__tile--narrow:last-child {
-    grid-column: auto;
-    aspect-ratio: auto;
-  }
 }
 
 /* Contact */

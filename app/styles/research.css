@@ -1,0 +1,1112 @@
+/* /research: the flow hero, timeline, figures and the write-up. Built on the same drawing-sheet grid as the home page. */
+
+/* Hero: blueprint grid, ideal flow round the turbine, and an instrument panel */
+
+.rhero {
+  --stage: clamp(18rem, 60vw, 26rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--space-8);
+  padding-bottom: calc(var(--stage) + var(--space-4));
+}
+
+.flow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  /* Phones and tablets: an exact 2:1 stage at the foot of the hero, the turbine centred in it. */
+  top: auto;
+  bottom: 0;
+  height: var(--stage);
+  width: calc(var(--stage) * 2);
+  max-width: none;
+  left: calc(50% - var(--stage) * 1.55);
+  mask-image: radial-gradient(ellipse 60% 75% at 77% 50%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 77% 50%, #000 45%, transparent 100%);
+}
+
+.flow__field {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 1800ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.flow__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-dasharray: 12 13;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__shell {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flow__blade {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__rung {
+  stroke: var(--graphite);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__lens {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__hub {
+  fill: var(--accent);
+}
+
+.flow__dims line {
+  stroke: var(--pencil);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__dims .flow__centre {
+  stroke-dasharray: 22 6 4 6;
+}
+
+.flow__dims .flow__tick {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.flow__dims text {
+  fill: var(--graphite);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+.flow__probe {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.flow__probe line {
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__probe circle {
+  fill: var(--paper);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.rhero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.rhero__title {
+  font-size: var(--step-4);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 19ch;
+}
+
+.rhero__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.rhero__word > span {
+  display: inline-block;
+}
+
+.rhero__lede {
+  margin-top: var(--space-5);
+  max-width: 44ch;
+}
+
+.rhero__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 27rem;
+  padding: var(--space-4);
+  border: var(--hairline);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: var(--step--2);
+}
+
+.rhero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: 1.75rem;
+}
+
+.rhero__row > .label {
+  width: 3.75rem;
+  color: var(--pencil);
+}
+
+.rhero__row b {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.rhero__hint {
+  color: var(--graphite);
+}
+
+.rhero__dial {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: var(--hairline);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.rhero__dial > span {
+  display: block;
+  line-height: 1;
+  transition: transform 1800ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rhero__veer {
+  margin-left: auto;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  background: none;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.rhero__veer:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rhero__note {
+  padding-top: var(--space-2);
+  border-top: var(--hairline);
+  color: var(--pencil);
+}
+
+@media (min-width: 64rem) {
+  .rhero {
+    min-height: 34rem;
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-7);
+  }
+
+  /* Desktop: the flow fills the hero, anchored right, and fades out behind the title. */
+  .flow {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.15) 0%, #000 55%);
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.15) 0%, #000 55%);
+  }
+
+  /* The panel sits under the lede, leaving the right of the sheet to the turbine. */
+  .rhero__text {
+    max-width: 44rem;
+  }
+
+  .rhero__panel {
+    max-width: 26rem;
+  }
+}
+
+/* Timeline: four stages on a ruler */
+
+.rtime {
+  position: relative;
+  margin-top: var(--space-6);
+}
+
+.rtime__rule {
+  display: none;
+}
+
+.rtime__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-5);
+}
+
+.rtime__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-top: var(--hairline);
+}
+
+.rtime__step.is-now {
+  border-top: 2px solid var(--accent);
+}
+
+.rtime__step.is-now .label {
+  color: var(--accent);
+}
+
+.rtime__label {
+  font-size: var(--step--1);
+}
+
+.rtime__step.is-next .rtime__label {
+  color: var(--graphite);
+}
+
+@media (min-width: 40rem) {
+  .rtime__rule {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .rtime__fill {
+    position: absolute;
+    top: -0.5px;
+    left: 0;
+    width: calc(var(--progress) * 100%);
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+
+  .rtime__marker {
+    position: absolute;
+    top: -3.5px;
+    left: calc(var(--progress) * 100% - 4px);
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+
+  .rtime__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rtime__step,
+  .rtime__step.is-now {
+    border-top: 0;
+  }
+}
+
+/* Fig. 01: the model, on a drawing sheet, swept once by a scan line as it comes into view */
+
+.rfig-hero {
+  margin-top: var(--space-8);
+}
+
+.rfig .figure__plate {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.rfig .figure__plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(35 80 168 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(35 80 168 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+.rfig .figure__plate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 2px;
+  background: #2350a8;
+  box-shadow: 0 0 24px 6px rgb(35 80 168 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Write-up: sticky facts rail and the story */
+
+.research {
+  row-gap: var(--space-7);
+  align-items: start;
+  margin-top: var(--space-9);
+}
+
+.research__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.research__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .research__rail {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-5));
+  }
+}
+
+.srotor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.srotor__svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.srotor__shell {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+}
+
+.srotor__blades {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.srotor__blades path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.srotor__hub {
+  fill: var(--accent);
+}
+
+.rblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.rblock__text {
+  max-width: var(--measure);
+}
+
+.rblock__title {
+  font-size: var(--step-2);
+  margin-bottom: var(--space-3);
+}
+
+.rblock__text p + p {
+  margin-top: var(--space-3);
+}
+
+.rblock__text p {
+  color: var(--graphite);
+}
+
+/* Fig. 02: vent ratio */
+
+.vent {
+  gap: var(--space-4);
+}
+
+.vent__plate {
+  position: relative;
+  border: var(--hairline);
+  background: var(--paper-raised);
+}
+
+.vent__svg {
+  width: 100%;
+  height: auto;
+}
+
+.vent__solid {
+  stroke: none;
+  transition: d 400ms var(--ease-out);
+}
+
+.vent__hatch {
+  stroke: var(--pencil);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.vent__wall {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  transition: d 400ms var(--ease-out);
+}
+
+.vent__axis {
+  stroke: var(--rule);
+  stroke-dasharray: 16 5 3 5;
+}
+
+.vent__dots circle {
+  fill: var(--accent);
+}
+
+.vent__dim line {
+  stroke: var(--graphite);
+  stroke-width: 1;
+  transition:
+    y1 400ms var(--ease-out),
+    y2 400ms var(--ease-out);
+}
+
+.vent__dim text {
+  fill: var(--graphite);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.vent__controls {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.vent__slider {
+  position: relative;
+  padding-block: var(--space-3) var(--space-6);
+}
+
+.vent__slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) var(--fill), var(--rule) var(--fill));
+  cursor: pointer;
+}
+
+.vent__slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+}
+
+.vent__slider input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+}
+
+.vent__patent {
+  position: absolute;
+  top: calc(var(--space-3) + 0.6rem);
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-1) 0;
+  background: none;
+  border: 0;
+  font-size: var(--step--2);
+  color: var(--graphite);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vent__patent::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 1px;
+  height: 7px;
+  background: currentColor;
+}
+
+.vent__patent:hover,
+.vent__patent.is-on {
+  color: var(--accent);
+}
+
+.vent__readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--hairline);
+}
+
+.vent__readout > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3) 0 0;
+}
+
+.vent__readout > div + div {
+  padding-left: var(--space-3);
+  border-left: var(--hairline);
+}
+
+.vent__readout dd {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fig. 03: the simulation chain */
+
+.pipe__body {
+  position: relative;
+}
+
+.pipe__track {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.pipe__pulse {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.pipe__steps {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.pipe__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-6);
+}
+
+.pipe__node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  background: var(--paper);
+  border: 1.5px solid var(--accent);
+}
+
+.pipe__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.pipe__note {
+  font-size: var(--step--2);
+  color: var(--graphite);
+}
+
+@media (min-width: 40rem) {
+  .pipe__track {
+    top: 6px;
+    bottom: auto;
+    left: 6px;
+    right: calc(100% / var(--count) - 6px);
+    width: auto;
+    height: 1px;
+  }
+
+  .pipe__pulse {
+    top: -3px;
+    left: 0;
+  }
+
+  .pipe__steps {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .pipe__step {
+    padding-left: 0;
+    padding-top: var(--space-6);
+  }
+}
+
+/* Fig. 04: torque by sign */
+
+.rstand {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.tsign__chart {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border: var(--hairline);
+  background: var(--paper-raised);
+}
+
+.tsign__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tsign__track {
+  position: relative;
+  height: 14px;
+}
+
+.tsign__track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  bottom: -10px;
+  width: 1px;
+  background: var(--pencil);
+}
+
+.tsign__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: transform 900ms var(--ease-out) 200ms;
+}
+
+.tsign__bar--pos {
+  left: 50%;
+  width: 14%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.tsign__bar--neg {
+  right: 50%;
+  width: 36%;
+  background: repeating-linear-gradient(-45deg, var(--graphite) 0 1.5px, transparent 1.5px 5px);
+  border: 1px solid var(--graphite);
+  transform-origin: right center;
+}
+
+.tsign__value {
+  font-size: var(--step--2);
+  color: var(--graphite);
+}
+
+.rstand__causes .label {
+  margin-bottom: var(--space-3);
+}
+
+.rstand__causes li {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: var(--hairline);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.3;
+}
+
+.rstand__causes li .mono {
+  padding-top: 0.3em;
+  color: var(--accent);
+  font-size: var(--step--2);
+}
+
+.rstand__next {
+  padding-top: var(--space-3);
+  border-top: var(--hairline);
+  color: var(--accent);
+  font-size: var(--step--2);
+}
+
+@media (min-width: 48rem) {
+  .rstand {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Image slots */
+
+.rslots {
+  display: grid;
+  gap: var(--space-6) var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .rslots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Why it matters for HVAC */
+
+.rhvac {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border: var(--hairline);
+  background: var(--paper-raised);
+}
+
+.rhvac__label {
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+
+.rhvac__text {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 52ch;
+}
+
+.diffuser {
+  width: 9rem;
+  overflow: visible;
+}
+
+.diffuser line,
+.diffuser rect,
+.diffuser path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.diffuser__ceiling {
+  stroke: var(--pencil) !important;
+}
+
+.diffuser__air path {
+  stroke: var(--accent);
+  stroke-dasharray: 4 6;
+}
+
+@media (min-width: 40rem) {
+  .rhvac {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+/* Contact strip */
+
+.rcta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--section-y);
+  padding-block: var(--space-6);
+  border-block: var(--hairline);
+}
+
+.rcta__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.1;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.rcta__mail {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.rcta__mail span {
+  display: inline-block;
+  transition: transform var(--dur-ui) var(--ease);
+}
+
+.rcta:hover .rcta__title {
+  color: var(--accent);
+}
+
+.rcta:hover .rcta__mail span {
+  transform: translateX(4px);
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rhero__word > span {
+    animation: rword-rise 1000ms var(--ease-out) calc(60ms + var(--i, 0) * 45ms) both;
+  }
+
+  /* Transform only, never opacity: if an entrance is ever interrupted (a hot reload, a stalled tab),
+     the hero text is still on screen, just not slid into place. */
+  .rhero .page-head__crumb,
+  .rhero__lede,
+  .rhero__panel {
+    animation: settle var(--dur-settle) var(--ease-out) 300ms backwards;
+  }
+
+  .rhero__panel {
+    animation-delay: 450ms;
+  }
+
+  .flow--live .flow__line {
+    animation:
+      rflow-in 1600ms var(--ease-out) both,
+      rflow-dash 2.2s linear calc(var(--n, 0) * -0.31s) infinite;
+  }
+
+  .flow--live .flow__rotor {
+    animation: rspin 14s linear infinite;
+  }
+
+  .flow--live .flow__shell,
+  .flow--live .flow__dims {
+    animation: rflow-in 1200ms var(--ease-out) 200ms both;
+  }
+
+  .rtime__marker {
+    animation: rpulse 1.8s ease-in-out 1.2s infinite;
+  }
+
+  .rtime__step {
+    animation: settle var(--dur-settle) var(--ease-out) calc(500ms + var(--i, 0) * 90ms) backwards;
+  }
+
+  /* Fig. 01 and the timeline are on screen at load, so they animate on load rather than on scroll. */
+  .rfig .figure__plate::after {
+    animation: rscan 1800ms var(--ease-out) 900ms both;
+  }
+
+  .rfig .figure__plate img {
+    animation: wipe-right var(--dur-settle) var(--ease-out) 700ms backwards;
+  }
+
+  .rtime__fill {
+    animation: draw-line var(--dur-settle) var(--ease-out) 600ms backwards;
+  }
+
+  html.reveal-ready .tsign:not(.is-in) .tsign__bar {
+    transform: scaleX(0);
+  }
+
+  .pipe.is-in .pipe__pulse {
+    animation: rpipe-run-y 6s linear infinite;
+  }
+
+  .pipe.is-in .pipe__node {
+    animation: rpipe-ping 6s ease-out calc(var(--i, 0) * 1.2s) infinite;
+  }
+
+  .pipe.is-in .pipe__name {
+    animation: rpipe-name 6s ease-out calc(var(--i, 0) * 1.2s) infinite;
+  }
+
+  .diffuser__air path {
+    animation: rair 1.4s linear infinite;
+  }
+
+  .diffuser__air:first-child path {
+    animation-direction: reverse;
+  }
+
+  /* The little rotor turns with the page where scroll-linked animation exists, and idles elsewhere. */
+  .srotor__blades {
+    animation: rspin 10s linear infinite;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .srotor__blades {
+      animation: rspin-scroll linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .pipe.is-in .pipe__pulse {
+      animation-name: rpipe-run-x;
+    }
+  }
+}
+
+/* Without the reveal script the pulse stays still but the chain still reads. */
+
+@keyframes rword-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes rflow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rflow-dash {
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+
+@keyframes rspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rspin-scroll {
+  to {
+    transform: rotate(1440deg);
+  }
+}
+
+@keyframes rpulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes rscan {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes rpipe-run-x {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  80% {
+    left: 100%;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes rpipe-run-y {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  80% {
+    top: 100%;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes rpipe-ping {
+  0% {
+    background: var(--accent);
+    transform: scale(1.35);
+  }
+  14%,
+  100% {
+    background: var(--paper);
+    transform: none;
+  }
+}
+
+@keyframes rpipe-name {
+  0%,
+  10% {
+    color: var(--accent);
+  }
+  24%,
+  100% {
+    color: var(--ink);
+  }
+}
+
+@keyframes rair {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* CAD screenshots are shown whole, never cropped: their white background melts into the photo plate. */
+.rfig .figure__plate img,
+.rslots .figure__plate img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
+.rslots .figure__plate img {
+  padding: var(--space-3);
+}

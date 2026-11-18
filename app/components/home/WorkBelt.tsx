@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { BeltItem, BeltShape } from "../../data/work";
 import { useReducedMotion } from "../ui/useReducedMotion";
 
 /** Drift speed in pixels per second. */
-const SPEED = 36;
+const SPEED = 30;
+/** Cards start to bend once their centre is this far from the middle of the belt (0 = middle, 1 = edge). */
+const BEND_FROM = 0.4;
 /** The cards are rendered three times. The middle copy is the real, focusable one; the outer two let it loop. */
 const COPIES = 3;
 /** How far a pointer has to move sideways before a press turns into a drag. */
@@ -22,12 +24,20 @@ const ratios: Record<BeltShape, number> = {
   screen: 16 / 10,
 };
 
-// Card widths follow --belt-h in home.css: 15rem tall on phones, up to 24rem on wide screens.
+// Card widths follow --belt-h in home.css: 8rem tall on phones, up to 12rem on wide screens.
 const sizes: Record<BeltShape, string> = {
-  a4: "(min-width: 64rem) 17rem, 45vw",
-  landscape: "(min-width: 64rem) 32rem, 85vw",
-  portrait: "(min-width: 64rem) 18rem, 48vw",
-  screen: "(min-width: 64rem) 39rem, 100vw",
+  a4: "(min-width: 64rem) 9rem, 25vw",
+  landscape: "(min-width: 64rem) 16rem, 45vw",
+  portrait: "(min-width: 64rem) 9rem, 25vw",
+  screen: "(min-width: 64rem) 20rem, 55vw",
+};
+
+type BeltProps = {
+  items: BeltItem[];
+  /** 1 drifts left, -1 drifts right. */
+  direction?: 1 | -1;
+  /** Which way the ends bend: the top row curls down at its ends and the bottom row up, so the two read as one loop. */
+  row?: "top" | "bottom";
 };
 
 function CardLink({ item, hidden, children }: { item: BeltItem; hidden: boolean; children: ReactNode }) {
@@ -55,21 +65,19 @@ function CardLink({ item, hidden, children }: { item: BeltItem; hidden: boolean;
 }
 
 /**
- * The work cards on a conveyor belt. It drifts sideways on its own and loops forever. Hovering or
- * keyboard focus holds it, it can be dragged, flicked and scrolled sideways, and the button pauses it.
- * A drag never counts as a click, so only a clean click opens a card.
+ * One row of work cards on a conveyor belt. It drifts sideways on its own and loops forever, and near the
+ * edges the cards bend toward the other row as if the belt wrapped round out of sight. Hovering or keyboard
+ * focus holds it, and it can be dragged, flicked and scrolled sideways. A drag never counts as a click.
  */
-export default function WorkBelt({ items }: { items: BeltItem[] }) {
+export default function WorkBelt({ items, direction = 1, row = "top" }: BeltProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const reducedMotion = useReducedMotion();
-  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
-  const playing = choice ? choice === "play" : !reducedMotion;
-  const playingRef = useRef(playing);
+  const playingRef = useRef(!reducedMotion);
 
   useEffect(() => {
-    playingRef.current = playing;
-  }, [playing]);
+    playingRef.current = !reducedMotion;
+  }, [reducedMotion]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -97,8 +105,29 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
     let dragging = false;
     let suppressClick = false;
     let samples: { x: number; t: number }[] = [];
+    let cards: HTMLElement[] = [];
+    let centres: number[] = [];
+    const bendSign = row === "top" ? 1 : -1;
+
+    // With only a few cards, one copy can be narrower than the belt and the same card would show twice.
+    // So the spare room is shared out between the cards: one copy then spans the belt plus one card,
+    // and a card has always left one edge before its next copy appears at the other.
+    const spread = () => {
+      const own = [...track.children].slice(0, items.length) as HTMLElement[];
+      const current = parseFloat(track.style.getPropertyValue("--belt-extra")) || 0;
+      let content = 0;
+      let widest = 0;
+      own.forEach((card) => {
+        const width = card.offsetWidth - current;
+        content += width;
+        widest = Math.max(widest, width);
+      });
+      const extra = Math.max(0, Math.ceil((viewport.clientWidth + widest - content) / items.length));
+      if (extra !== current) track.style.setProperty("--belt-extra", `${extra}px`);
+    };
 
     const measure = () => {
+      spread();
       const first = track.children[0] as HTMLElement | undefined;
       const second = track.children[items.length] as HTMLElement | undefined;
       if (!first || !second) return;
@@ -111,10 +140,12 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
       start = nextStart;
       loop = nextLoop;
       offset = start + phase * loop;
+      cards = [...track.children] as HTMLElement[];
+      centres = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
     };
 
-    // Keep the offset in [start, start + 2 * loop): the screen is then always covered by cards,
-    // as long as one copy is at least as wide as the screen (eight cards are).
+    // Keep the offset in [start, start + 2 * loop). One copy is wider than the belt (see spread),
+    // so three copies always cover it.
     const wrap = () => {
       if (loop <= 0) return;
       let shift = 0;
@@ -129,6 +160,19 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
 
     const paint = () => {
       track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      if (reducedMotion) return;
+      // Bend each card by how near it is to an edge: it dips toward the other row, tilts and shrinks.
+      const half = viewport.clientWidth / 2;
+      if (half <= 0) return;
+      cards.forEach((card, index) => {
+        const u = (start + centres[index] - offset - half) / half;
+        const reach = Math.min(Math.max((Math.abs(u) - BEND_FROM) / (1 - BEND_FROM), 0), 1.4);
+        const e = Math.sign(u) * reach;
+        card.style.transform =
+          reach === 0
+            ? ""
+            : `translate3d(0, ${(bendSign * e * e * card.offsetHeight * 0.28).toFixed(1)}px, 0) rotate(${(bendSign * e * 11).toFixed(2)}deg) scale(${(1 - 0.16 * e * e).toFixed(3)})`;
+      });
     };
 
     const tick = (now: number) => {
@@ -152,7 +196,7 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
           velocity = 0;
           const drift = playingRef.current && !hovering && !pressed && !focusInside && now >= holdUntil;
           // Ease in and out of the drift instead of starting or stopping dead.
-          speed += ((drift ? SPEED : 0) - speed) * (1 - Math.exp(-dt * 2.5));
+          speed += ((drift ? SPEED * direction : 0) - speed) * (1 - Math.exp(-dt * 2.5));
           offset += speed * dt;
         }
       }
@@ -293,6 +337,7 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
       paint();
     });
     resizeObserver.observe(track);
+    resizeObserver.observe(viewport);
 
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
@@ -334,56 +379,49 @@ export default function WorkBelt({ items }: { items: BeltItem[] }) {
       viewport.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [items.length]);
+  }, [items.length, direction, row, reducedMotion]);
 
   return (
-    <div className="belt-wrap">
-      <div className="belt" ref={viewportRef} role="region" aria-roledescription="carousel" aria-label="Work">
-        <ul className="belt__track" ref={trackRef}>
-          {Array.from({ length: COPIES }, (_, copy) =>
-            items.map((item) => {
-              const hidden = copy !== 1;
-              return (
-                <li
-                  key={`${copy}-${item.id}`}
-                  className={`belt__item belt__item--${item.shape}`}
-                  aria-hidden={hidden || undefined}
-                  style={{ "--ratio": ratios[item.shape] } as CSSProperties}
-                >
-                  <CardLink item={item} hidden={hidden}>
-                    <span className="belt__media">
-                      <Image
-                        src={item.image.src}
-                        alt=""
-                        width={item.image.width}
-                        height={item.image.height}
-                        sizes={sizes[item.shape]}
-                        draggable={false}
-                        style={item.image.position ? { objectPosition: item.image.position } : undefined}
-                      />
-                    </span>
-                    <span className="belt__caption">
-                      <span className="belt__meta mono">{item.meta}</span>
-                      <h3 className="belt__title">{item.title}</h3>
-                    </span>
-                  </CardLink>
-                </li>
-              );
-            }),
-          )}
-        </ul>
-      </div>
-      <div className="container belt__controls">
-        <button
-          type="button"
-          className="control-button mono"
-          onClick={() => setChoice(playing ? "pause" : "play")}
-          aria-label={playing ? "Pause the moving work cards" : "Play the moving work cards"}
-        >
-          <span className={`control-button__${playing ? "pause" : "play"}`} aria-hidden="true" />
-          {playing ? "Pause" : "Play"}
-        </button>
-      </div>
+    <div
+      className={`belt belt--${row}`}
+      ref={viewportRef}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={row === "top" ? "Work, first row" : "Work, second row"}
+    >
+      <ul className="belt__track" ref={trackRef}>
+        {Array.from({ length: COPIES }, (_, copy) =>
+          items.map((item) => {
+            const hidden = copy !== 1;
+            return (
+              <li
+                key={`${copy}-${item.id}`}
+                className={`belt__item belt__item--${item.shape}`}
+                aria-hidden={hidden || undefined}
+                style={{ "--ratio": ratios[item.shape] } as CSSProperties}
+              >
+                <CardLink item={item} hidden={hidden}>
+                  <span className="belt__media">
+                    <Image
+                      src={item.image.src}
+                      alt=""
+                      width={item.image.width}
+                      height={item.image.height}
+                      sizes={sizes[item.shape]}
+                      draggable={false}
+                      style={item.image.position ? { objectPosition: item.image.position } : undefined}
+                    />
+                  </span>
+                  <span className="belt__caption">
+                    <span className="belt__meta mono">{item.meta}</span>
+                    <span className="belt__title">{item.title}</span>
+                  </span>
+                </CardLink>
+              </li>
+            );
+          }),
+        )}
+      </ul>
     </div>
   );
 }

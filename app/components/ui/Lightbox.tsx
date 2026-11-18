@@ -18,13 +18,15 @@ type LightboxProps = {
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  /** A framed window over the dimmed page instead of the full screen. */
+  compact?: boolean;
 };
 
 /**
  * Full-screen photo viewer. Escape closes it, arrow keys and swipes step through the photos,
  * Tab stays inside, and focus goes back to whatever opened it.
  */
-export default function Lightbox({ title, photos, index, onIndexChange, onClose }: LightboxProps) {
+export default function Lightbox({ title, photos, index, onIndexChange, onClose, compact = false }: LightboxProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const swipeStartRef = useRef<number | null>(null);
   const count = photos.length;
@@ -73,7 +75,7 @@ export default function Lightbox({ title, photos, index, onIndexChange, onClose 
 
   return (
     <div
-      className="lightbox"
+      className={`lightbox${compact ? " lightbox--compact" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -107,7 +109,7 @@ export default function Lightbox({ title, photos, index, onIndexChange, onClose 
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          sizes="100vw"
+          sizes={compact ? "(min-width: 60rem) 56rem, 100vw" : "100vw"}
           quality={85}
           loading="eager"
           draggable={false}

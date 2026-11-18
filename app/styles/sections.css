@@ -1,45 +1,4 @@
-/* Research, About and Learning: used on their own pages and, in part, on the home page. */
-
-/* Research */
-
-.research {
-  row-gap: var(--space-7);
-  align-items: start;
-}
-
-.research__blocks {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.research__block {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.research__block-title {
-  font-size: var(--step-1);
-}
-
-.research__block-body {
-  max-width: var(--measure);
-}
-
-.research__block-body > * + * {
-  margin-top: var(--space-3);
-}
-
-@media (min-width: 40rem) {
-  .research__block {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-    gap: var(--space-5);
-  }
-
-  .research__block-title {
-    padding-top: 0.1em;
-  }
-}
+/* About and Learning: used on their own pages and, in part, on the home page. */
 
 /* About */
 
@@ -196,5 +155,80 @@
   .learning__image {
     grid-column: 3;
     grid-row: 1;
+  }
+}
+
+/* About: "Beyond my studies", a framed summary between the opening line and the story */
+
+.about__bio > .about__beyond {
+  position: relative;
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  border: var(--hairline);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper-raised);
+}
+
+.about__beyond::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 3rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.about__beyond-label {
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.about__mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 90% / 100% 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.about__beyond-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--step--2);
+}
+
+.about__beyond-tags li {
+  padding: 0.2em 0.7em;
+  border: var(--hairline);
+  color: var(--graphite);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready .is-in .about__mark {
+    animation: about-mark 900ms var(--ease-out) 400ms backwards;
+  }
+
+  .about__beyond::before {
+    transform-origin: left;
+  }
+
+  html.reveal-ready .is-in .about__beyond::before {
+    animation: about-mark-line 900ms var(--ease-out) 200ms backwards;
+  }
+}
+
+@keyframes about-mark {
+  from {
+    background-size: 0% 0.4em;
+  }
+}
+
+@keyframes about-mark-line {
+  from {
+    transform: scaleX(0);
   }
 }

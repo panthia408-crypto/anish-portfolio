@@ -10,17 +10,13 @@ import HeroBackdrop from "./HeroBackdrop";
 
 const order = (index: number) => ({ "--t": index }) as CSSProperties;
 
-/** One tick per event, every fifth one taller, like a tally or a ruler. */
-function TallyGlyph({ count }: { count: number }) {
-  const step = 196 / Math.max(count - 1, 1);
+/** The SOIES Nepal seal: it sweeps in like a clock hand, with a dashed orbit turning round it. */
+function SoiesGlyph() {
   return (
-    <svg className="glyph glyph--tally" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-      {Array.from({ length: count }, (_, index) => (
-        <g key={index} style={order(index)}>
-          <line x1={2 + index * step} x2={2 + index * step} y1={index % 5 === 4 ? 2 : 13} y2={32} />
-        </g>
-      ))}
-    </svg>
+    <span className="glyph glyph--soies" aria-hidden="true">
+      <span className="glyph--soies__orbit" />
+      <span className="glyph--soies__seal" />
+    </span>
   );
 }
 
@@ -75,7 +71,7 @@ const facts: Fact[] = [
     href: "/soies",
     figure: <CountUp to={events.length} />,
     label: "events led as President, SOIES Nepal",
-    glyph: <TallyGlyph count={events.length} />,
+    glyph: <SoiesGlyph />,
   },
   {
     id: "magazine",
@@ -108,12 +104,9 @@ export default function Hero() {
         <div className="hero-sheet__layout grid">
           <div className="hero-sheet__text">
             <p className="label hero-sheet__eyebrow">
-              {["Industrial Engineering", site.campus, site.city].map((item, index, items) => (
-                <span key={item}>
-                  {item}
-                  {index < items.length - 1 && <span aria-hidden="true"> ·</span>}
-                </span>
-              ))}
+              <span>Industrial Engineering Student</span>
+              <span aria-hidden="true">|</span>
+              <span>Aspiring HVAC/MEP Engineer</span>
             </p>
             <h1 id="hero-title" className="hero-sheet__name">
               {site.name.split(" ").map((word, index) => (
@@ -126,23 +119,24 @@ export default function Hero() {
               ))}
             </h1>
             <p className="hero-sheet__lede">
-              Final-year Industrial Engineering student from Malarani-5, Arghakhanchi. I&apos;m studying how the{" "}
-              <mark className="hero-sheet__mark">vent area and vent ratio</mark> of an omnidirectional wind turbine
-              affect its power generation. I also led SOIES Nepal for a year and coordinated and designed its
-              magazine, <mark className="hero-sheet__mark">cover to print</mark>.
+              I&apos;m Anish Panthi, a final-year Industrial Engineering student at IOE, Thapathali Campus. I&apos;m
+              interested in engineering design, building systems, and practical engineering applications. Currently,
+              I&apos;m learning <mark className="hero-sheet__mark">AutoCAD MEP</mark> and exploring HVAC system design
+              while seeking a six-month internship opportunity in{" "}
+              <mark className="hero-sheet__mark">HVAC or MEP engineering</mark>.
             </p>
             <p className="hero-sheet__status mono">
               <span className="hero-sheet__dot" aria-hidden="true" />
               <span>
-                <span className="hero-sheet__now">Now:</span> {site.status}
+                <span className="hero-sheet__now">Currently:</span> {site.status}
               </span>
             </p>
             <div className="hero-sheet__actions">
               <Button href="/about" glyph="→">
-                About me
+                About Me
               </Button>
               <ArrowLink href={site.cv.href} download>
-                Download CV (PDF, {site.cv.size})
+                Download CV (PDF)
               </ArrowLink>
             </div>
           </div>

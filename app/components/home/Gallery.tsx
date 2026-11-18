@@ -7,7 +7,7 @@ export default async function Gallery() {
   const uploaded = await getCollegePhotos();
 
   return (
-    <Section id="gallery" number="03" label="College gallery" title="College life, in pictures">
+    <Section id="gallery" number="03" label="Gallery" title="Beyond classroom">
       <GalleryGrid photos={[...uploaded, ...curatedPhotos]} />
     </Section>
   );

@@ -8,6 +8,7 @@ import { site } from "../data/site";
 const links = [
   { href: "/", label: "Home", match: ["/"] },
   { href: "/research", label: "Research", match: ["/research"] },
+  { href: "/owind", label: "O-Wind", match: ["/owind"] },
   { href: "/projects", label: "Work", match: ["/projects", "/soies"] },
   { href: "/blog", label: "Publication", match: ["/blog"] },
   { href: "/about", label: "About", match: ["/about", "/journey"] },

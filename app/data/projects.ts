@@ -40,7 +40,7 @@ export const projects: Project[] = [
     tags: ["Research", "Renewable energy", "3D design"],
     links: [
       { label: "Research write-up", href: "/research" },
-      { label: "Live CFD results", href: "/owind.html#live", external: true },
+      { label: "O-Wind live CFD study", href: "/owind" },
     ],
   },
   {

@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/library", destination: "/learning", permanent: true },
       { source: "/blog.html", destination: "/blog", permanent: true },
       { source: "/events.html", destination: "/soies", permanent: true },
+      // Browsers keep the #join / #live fragment across the redirect.
+      { source: "/owind.html", destination: "/owind", permanent: true },
     ];
   },
 };

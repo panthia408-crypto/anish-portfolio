@@ -1,0 +1,417 @@
+/* /owind: the O-Wind CFD study. Built from the shared tokens; tabs reuse the /projects filter style. */
+
+.owind {
+  --owind-bad: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .owind {
+    --owind-bad: #f2867e;
+  }
+}
+
+/* Tabs */
+
+.owind__tabs {
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  margin-bottom: var(--space-7);
+}
+
+.owind__tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.owind__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared panel type */
+
+.owind__title {
+  font-size: var(--step-3);
+  line-height: 1.1;
+  max-width: 22ch;
+}
+
+.owind__intro {
+  margin-top: var(--space-3);
+  max-width: var(--measure);
+  color: var(--graphite);
+}
+
+.owind__updated {
+  color: var(--graphite);
+}
+
+.owind__foot {
+  margin-top: var(--space-5);
+  max-width: var(--measure);
+  font-size: var(--step--1);
+  color: var(--graphite);
+}
+
+.owind-note {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--graphite);
+}
+
+.owind-note--error {
+  border-left: 3px solid var(--owind-bad);
+  color: var(--ink);
+}
+
+/* The project */
+
+.owind-about {
+  row-gap: var(--space-4);
+}
+
+.owind-about__text p {
+  margin-top: var(--space-4);
+  max-width: var(--measure);
+}
+
+.owind-about__stats {
+  margin-block: var(--space-7);
+}
+
+.owind-about__label {
+  padding-top: 0.35em;
+}
+
+.owind-process {
+  border-bottom: var(--hairline);
+  max-width: var(--measure);
+}
+
+.owind-process li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: var(--hairline);
+}
+
+.owind-process__num {
+  color: var(--accent);
+  padding-top: 0.15em;
+}
+
+.owind-about__more {
+  margin-top: var(--space-5);
+}
+
+.owind-figures {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .owind-figures {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Join the simulation run */
+
+.owind-progress {
+  margin-block: var(--space-6) var(--space-5);
+  max-width: 40rem;
+}
+
+.owind-progress__track {
+  height: 6px;
+  background: var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.owind-progress__track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur-ui) var(--ease);
+}
+
+.owind-progress__text {
+  margin-top: var(--space-2);
+  color: var(--graphite);
+}
+
+.owind-steps {
+  border-bottom: var(--hairline);
+}
+
+.owind-step {
+  padding-block: var(--space-5);
+  border-top: var(--hairline);
+  row-gap: var(--space-2);
+  transition: opacity var(--dur-ui) var(--ease);
+}
+
+.owind-step__num {
+  grid-column: 1 / -1;
+  color: var(--accent);
+}
+
+.owind-step__main {
+  grid-column: 1 / -1;
+  max-width: var(--measure);
+}
+
+@media (min-width: 64rem) {
+  .owind-step__num {
+    grid-column: 1 / span 3;
+    padding-top: 0.35em;
+  }
+
+  .owind-step__main {
+    grid-column: 4 / -1;
+  }
+}
+
+.owind-step__title {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.owind-step__body {
+  margin-top: var(--space-2);
+}
+
+.owind-step__body b,
+.owind-step__tip b {
+  font-weight: 600;
+}
+
+.owind-step__tip {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--accent);
+  background: var(--paper-raised);
+  font-size: var(--step--1);
+  color: var(--graphite);
+}
+
+.owind-step kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+  border: var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+}
+
+.owind-step__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+  color: var(--graphite);
+  cursor: pointer;
+  user-select: none;
+}
+
+.owind-step__check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.owind-step.is-done .owind-step__title,
+.owind-step.is-done .owind-step__body,
+.owind-step.is-done .owind-step__tip {
+  opacity: 0.55;
+}
+
+.owind-step.is-done .owind-step__check {
+  color: var(--accent);
+}
+
+/* Live results: Cp chart (one series, one hue, values labelled on the bars) */
+
+.owind-chart {
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+}
+
+.owind-chart .owind-note {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.owind-nocase {
+  text-transform: none;
+}
+
+.owind-chart__title {
+  margin-bottom: var(--space-4);
+}
+
+.owind-chart__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 25%;
+  background-position: 0 -1px;
+}
+
+.owind-chart__col {
+  position: relative;
+  flex: 1;
+  max-width: 6rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  outline: none;
+}
+
+.owind-chart__bar {
+  width: min(100%, 3.5rem);
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.owind-chart__value {
+  margin-bottom: var(--space-1);
+  font-size: var(--step--2);
+  color: var(--ink);
+}
+
+.owind-chart__label {
+  position: absolute;
+  bottom: -1.6rem;
+  font-size: var(--step--2);
+  color: var(--graphite);
+}
+
+.owind-chart__tip {
+  position: absolute;
+  bottom: 40%;
+  left: calc(50% + 2rem);
+  z-index: 1;
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step--2);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.owind-chart__col:hover .owind-chart__bar,
+.owind-chart__col:focus-visible .owind-chart__bar {
+  background: var(--accent-strong);
+}
+
+.owind-chart__col:hover .owind-chart__tip,
+.owind-chart__col:focus-visible .owind-chart__tip {
+  opacity: 1;
+}
+
+.owind-chart__col:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Live results: table */
+
+.owind-table-wrap {
+  overflow-x: auto;
+  border-top: var(--hairline);
+}
+
+.owind-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+}
+
+.owind-table th,
+.owind-table td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: var(--hairline);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.owind-table thead th {
+  font-weight: 500;
+}
+
+.owind-table tbody th {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.owind-table tr.is-best th,
+.owind-table tr.is-best td {
+  color: var(--accent);
+}
+
+.owind-table__best {
+  margin-left: var(--space-2);
+  padding: 0.1em 0.45em;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.owind-table__empty {
+  color: var(--graphite);
+  font-family: var(--font-text);
+}
+
+.owind-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--pencil);
+  vertical-align: 0.05em;
+}
+
+.owind-status[data-status="Done"]::before {
+  background: var(--accent);
+}
+
+.owind-status[data-status="Error"] {
+  color: var(--owind-bad);
+}
+
+.owind-status[data-status="Error"]::before {
+  background: var(--owind-bad);
+}

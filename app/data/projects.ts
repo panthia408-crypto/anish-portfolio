@@ -38,6 +38,10 @@ export const projects: Project[] = [
     period: "Final year project",
     summary: "Studying how the vent area and inlet-to-outlet vent ratio of an omnidirectional wind turbine affect its torque and power generation. Supervised by Asst. Prof. Suman Acharya.",
     tags: ["Research", "Renewable energy", "3D design"],
+    links: [
+      { label: "Research write-up", href: "/research" },
+      { label: "Live CFD results", href: "/owind.html#live", external: true },
+    ],
   },
   {
     id: "yathartha-3",

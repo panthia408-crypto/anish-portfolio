@@ -13,7 +13,7 @@ type LinkBase = {
 };
 
 function isInternal(href: string) {
-  return href.startsWith("/") && !href.startsWith("/files/") && !href.includes(".pdf");
+  return href.startsWith("/") && !href.startsWith("/files/") && !href.includes(".pdf") && !href.includes(".html");
 }
 
 export function SmartLink({ href, children, className, external, download, ariaLabel }: Omit<LinkBase, "glyph">) {

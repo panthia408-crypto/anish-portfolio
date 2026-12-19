@@ -11,10 +11,9 @@ export const soiesTerm = {
   role: "President",
   href: "/soies",
   image: {
-    src: "/soies/ce5c800ac9d6f255a5799eee42775443fe8124a9-6000x4000.jpg",
+    src: sanityImg("ce5c800ac9d6f255a5799eee42775443fe8124a9-6000x4000.jpg"),
     alt: "The 18th Executive Committee of SOIES Nepal",
-    width: 6000,
-    height: 4000,
+    ...imageSize("ce5c800ac9d6f255a5799eee42775443fe8124a9-6000x4000.jpg"),
   },
 };
 

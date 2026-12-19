@@ -1,26 +1,41 @@
 import { beltItems } from "../../data/work";
+import { ArrowLink } from "../ui/Links";
 import Section from "../ui/Section";
-import WorkBelt from "./WorkBelt";
+import WorkIndex, { type IndexItem } from "./WorkIndex";
 
-// Each row carries its own half of the work, so no card appears in both.
-const half = Math.ceil(beltItems.length / 2);
-const firstRow = beltItems.slice(0, half);
-const secondRow = beltItems.slice(half);
+// The work belt from data/work.ts, its meta split into kind and date.
+const items: IndexItem[] = [
+  ...beltItems.map((item) => {
+    const [kind, ...rest] = item.meta.split(" · ");
+    return {
+      id: item.id,
+      title: item.title,
+      kind,
+      meta: rest.join(" · "),
+      href: item.href,
+      external: item.external,
+      image: item.image,
+    };
+  }),
+];
 
 export default function Work() {
   return (
     <Section
       id="work"
-      number="01"
+      number="02"
       label="Work"
-      title="Things I made or led"
-      className="section--belt"
-      bleed={
-        <div className="belts">
-          <WorkBelt items={firstRow} direction={1} row="top" />
-          <WorkBelt items={secondRow} direction={-1} row="bottom" />
-        </div>
+      title={
+        <>
+          Selected <em>work</em>
+        </>
       }
-    />
+      className="section--work"
+    >
+      <WorkIndex items={items} />
+      <p className="section__more">
+        <ArrowLink href="/projects">Every project, filterable</ArrowLink>
+      </p>
+    </Section>
   );
 }

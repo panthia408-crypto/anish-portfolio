@@ -12,6 +12,7 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + var(--space-4));
+  background: var(--paper);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -27,8 +28,10 @@ body {
   font-family: var(--font-text);
   font-size: var(--step-0);
   line-height: 1.6;
+  font-weight: 400;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -38,8 +41,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  letter-spacing: -0.018em;
+  line-height: 1.02;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -48,6 +51,14 @@ p {
   color: inherit;
   font-weight: 400;
   text-wrap: pretty;
+}
+
+em,
+i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 a {
@@ -62,7 +73,8 @@ ol {
 }
 
 img,
-svg {
+svg,
+canvas {
   display: block;
   max-width: 100%;
 }
@@ -81,13 +93,17 @@ select {
 
 ::selection {
   background: var(--accent);
-  color: var(--on-ink);
+  color: var(--on-accent);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: var(--radius);
+}
+
+/* Scrollbar */
+html {
+  scrollbar-color: var(--rule-strong) var(--paper);
 }
 
 /* Layout */
@@ -120,26 +136,40 @@ select {
 /* Text helpers */
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--step--1);
-  line-height: 1.4;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--step--2);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--graphite);
 }
 
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.accent {
+  color: var(--accent);
+}
+
 .lede {
-  font-family: var(--font-display);
+  font-family: var(--font-text);
   font-size: var(--step-1);
-  line-height: 1.45;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   max-width: var(--measure-lede);
 }
 
@@ -169,11 +199,10 @@ select {
   position: fixed;
   top: var(--space-2);
   left: var(--space-2);
-  z-index: 10000;
+  z-index: 10001;
   padding: var(--space-3) var(--space-4);
-  background: var(--ink);
-  color: var(--on-ink);
-  font-family: var(--font-mono);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: var(--step--1);
   transform: translateY(-200%);
 }

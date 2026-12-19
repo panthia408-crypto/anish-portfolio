@@ -6,23 +6,33 @@
 
 
 .page-head {
-  padding-top: var(--space-8);
+  position: relative;
+  padding-top: var(--space-9);
   padding-bottom: var(--space-8);
 }
 
 .page-head__crumb {
-  margin-bottom: var(--space-5);
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  color: var(--graphite);
+}
+
+.page-head__crumb > span[aria-hidden] {
+  color: var(--pencil);
 }
 
 .page-head__title {
-  font-size: var(--step-4);
-  line-height: 1.05;
-  max-width: 18ch;
+  font-size: clamp(3.2rem, 1.4rem + 7vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
 }
 
 .page-head__lede {
-  margin-top: var(--space-4);
-  max-width: 40ch;
+  margin-top: var(--space-7);
+  max-width: 44ch;
+  color: var(--graphite);
 }
 
 .work-list--page {
@@ -454,4 +464,41 @@
 
 .timeline__row:hover .timeline__year {
   color: var(--accent);
+}
+
+/* /research: O-Wind on one short page */
+
+.fyp {
+  row-gap: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.fyp__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.fyp__question .label {
+  color: var(--accent);
+}
+
+.fyp__photos {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .fyp__photos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .fyp__rail {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-6));
+    align-self: start;
+  }
 }

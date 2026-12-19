@@ -1,0 +1,53 @@
+/* /line: the duct workshop. */
+.shop__stage { position: relative; background: var(--paper-raised); border: var(--hairline); overflow: hidden; }
+.shop__canvas { display: block; width: 100%; height: clamp(20rem, 52vw, 40rem); cursor: grab; touch-action: pan-y; }
+.shop__canvas:active { cursor: grabbing; }
+.shop__canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.shop__tags { position: absolute; inset: 0; pointer-events: none; }
+.shop__tags span { position: absolute; left: 0; top: 0; text-align: center; font-size: var(--step--1); font-weight: 600; line-height: 1.25; white-space: nowrap; text-shadow: 0 0 3px var(--paper-raised), 0 0 3px var(--paper-raised), 0 0 6px var(--paper-raised); }
+.shop__tags small { display: block; font-size: var(--step--1); font-weight: 400; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.shop__tags .is-slow, .shop__tags .is-slow small { color: var(--accent-strong); }
+.shop button { font: inherit; color: inherit; background: none; border: 1px solid var(--rule-strong); min-height: 2.75rem; padding: 0 var(--space-4); cursor: pointer; }
+.shop button:hover:not(:disabled) { border-color: var(--ink); }
+.shop button:disabled { opacity: 0.35; cursor: default; }
+.shop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shop__speed { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; background: var(--paper-raised); }
+.shop__speed button + button { border-left: 0; }
+.shop__speed [aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.shop__figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: var(--hairline); border-top: 0; }
+.shop__figures > div { padding: var(--space-5); }
+.shop__figures > div + div { border-left: var(--hairline); }
+.shop__figures dt, .shop__was { color: var(--graphite); font-size: var(--step--1); }
+.shop__figures dd { margin: 0; font-family: var(--font-display); font-size: var(--step-3); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.shop__figures .shop__was { font-family: inherit; font-size: var(--step--1); line-height: 1.4; }
+.shop__advice { font-size: var(--step-1); line-height: 1.45; max-width: 46rem; min-height: 5.8em; margin: var(--space-6) 0 var(--space-7); }
+.shop__balance h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.shop__balance > p { color: var(--graphite); max-width: 42rem; margin: 0; }
+.shop__bars { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.shop__bars li { text-align: center; }
+.shop__plot { height: 13rem; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--ink); margin-bottom: var(--space-3); }
+.shop__plot i { display: block; background: var(--pencil); transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.shop__bars .is-slow i { background: var(--accent); }
+.shop__load { font-variant-numeric: tabular-nums; padding-bottom: var(--space-1); }
+.shop__bars strong { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+.shop__crew { display: flex; justify-content: center; align-items: center; }
+.shop__crew button { width: 2.75rem; padding: 0; }
+.shop__crew output { min-width: 2.2rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.shop__foot { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: var(--space-6); align-items: center; margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--hairline); }
+.shop__foot p { margin: 0; color: var(--graphite); }
+.shop__foot input { display: block; width: 100%; height: 2.75rem; accent-color: var(--accent); }
+.shop__buttons { display: flex; gap: var(--space-2); }
+.shop__notes { margin-top: var(--space-9); }
+@media (max-width: 60rem) { .shop__foot { grid-template-columns: 1fr; gap: var(--space-4); } }
+@media (max-width: 40rem) {
+  .shop__figures { grid-template-columns: 1fr; }
+  .shop__figures > div { padding: var(--space-4); }
+  .shop__figures > div + div { border-left: 0; border-top: var(--hairline); }
+  .shop__crew button { width: 2.5rem; }
+  .shop__crew output { min-width: 1.6rem; }
+  .shop__bars { gap: var(--space-2); grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); }
+  .shop__plot { height: 8rem; }
+  .shop__tags span, .shop__tags small { font-size: 0.75rem; }
+  .shop__buttons { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .shop__plot i { transition: none; } }

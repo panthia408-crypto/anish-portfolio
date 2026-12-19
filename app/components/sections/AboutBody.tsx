@@ -22,11 +22,11 @@ export default function AboutBody() {
         />
         <SpecList
           items={[
+            { term: "Now", value: `OJT in MEP, ${site.now.company}` },
+            { term: "Projects", value: site.now.projects },
             { term: "Studying", value: `${site.degree}, ${site.campus}, 2022 to now` },
-            { term: "Semester", value: "8th" },
             { term: "Was", value: "President, SOIES Nepal, 2025 to 2026" },
             { term: "Learning", value: "AutoCAD MEP" },
-            { term: "Looking for", value: "An HVAC or MEP internship" },
           ]}
         />
         <ArrowLink href="/journey">Full timeline</ArrowLink>
@@ -35,13 +35,14 @@ export default function AboutBody() {
       <div className="about__body col-main">
         <Reveal className="about__bio prose">
           <p className="lede">
-            I&apos;m Anish, an Industrial Engineering student in my 8th semester at Thapathali Campus.
+            I&apos;m Anish, an Industrial Engineering student at Thapathali Campus, now on my on-the-job training in
+            MEP at {site.now.company}.
           </p>
           <div className="about__beyond">
             <p className="label about__beyond-label">Beyond my studies</p>
             <p>
               Beyond my academic studies, I have been involved in engineering research, student leadership, and
-              technical publication. My final-year research explores the potential of omnidirectional wind turbines
+              technical publication. My final-year research explored the potential of omnidirectional wind turbines
               as a renewable energy solution for urban environments, investigating how{" "}
               <mark className="about__mark">vent area and vent ratio</mark> influence power generation. I have also
               served SOIES Nepal for two years, first as <mark className="about__mark">Joint Secretary</mark> and
@@ -63,10 +64,10 @@ export default function AboutBody() {
             industries.
           </p>
           <p>
-            Since my sixth semester, I&apos;ve been part of a wind turbine research project with my teacher,
-            handling the design side. The original omnidirectional design is patented, so we&apos;re studying
-            something new: what happens to its power when the vent area and vent ratio change. As far as we
-            know, nobody has tested that before.
+            From my sixth semester, I was part of a wind turbine research project with my teacher, handling the
+            design side. The original omnidirectional design is patented, so we studied something new: what
+            happens to its power when the vent area and vent ratio change. It became my final-year project, and
+            I&apos;ve defended it.
           </p>
           <p>
             During my term as president of SOIES Nepal, I coordinated our annual magazine, Industrial Vision
@@ -81,8 +82,9 @@ export default function AboutBody() {
             of late nights on Discord finalizing articles, interviews and infographics. We made it.
           </p>
           <p>
-            Next, I want to go deep into MEP. I&apos;m learning AutoCAD MEP during my holidays and looking for an
-            HVAC internship where I can learn how buildings actually work.
+            Now I&apos;m going deep into MEP. I&apos;m doing my on-the-job training at {site.now.company}, which works
+            on building projects in Australia, and learning how buildings actually work: how air, water and power
+            get to every room.
           </p>
         </Reveal>
 

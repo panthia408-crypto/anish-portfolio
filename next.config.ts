@@ -21,7 +21,9 @@ const nextConfig: NextConfig = {
       { source: "/blog.html", destination: "/blog", permanent: true },
       { source: "/events.html", destination: "/soies", permanent: true },
       // Browsers keep the #join / #live fragment across the redirect.
-      { source: "/owind.html", destination: "/owind", permanent: true },
+      { source: "/owind.html", destination: "/research", permanent: true },
+      // The O-Wind study now lives on one page.
+      { source: "/owind", destination: "/research", permanent: true },
     ];
   },
 };

@@ -7,8 +7,13 @@ export const site = {
   city: "Kathmandu",
   degree: "B.E. Industrial Engineering",
   email: "panthia408@gmail.com",
-  status: "Working on my final-year project, learning AutoCAD MEP, and looking for an HVAC/MEP internship.",
-  availability: "available from 15 Mangsir (early December) for 3 to 5 months",
+  status: "On-the-job training in MEP design at SG Design Nepal, working on Australian building projects.",
+  /** Where I am now. */
+  now: {
+    company: "SG Design Nepal",
+    role: "On-the-job training (OJT), MEP",
+    projects: "Australian building projects",
+  },
   cv: { href: "/files/Anish-Panthi-CV.pdf", size: "290 KB" },
   magazinePdf: { href: "/files/industrial-vision-vol11.pdf", size: "23 MB" },
   formEndpoint: "https://formspree.io/f/mvzbkowo",

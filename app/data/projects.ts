@@ -34,13 +34,12 @@ export const projects: Project[] = [
     title: "Omnidirectional Wind Turbine",
     group: "Research",
     role: "3D design",
-    status: "In progress",
+    status: "Defended",
     period: "Final year project",
     summary: "Studying how the vent area and inlet-to-outlet vent ratio of an omnidirectional wind turbine affect its torque and power generation. Supervised by Asst. Prof. Suman Acharya.",
     tags: ["Research", "Renewable energy", "3D design"],
     links: [
-      { label: "Research write-up", href: "/research" },
-      { label: "O-Wind live CFD study", href: "/owind" },
+      { label: "Project page", href: "/research" },
     ],
   },
   {

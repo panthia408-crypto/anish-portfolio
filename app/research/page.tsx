@@ -1,50 +1,79 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import FlowHero from "../components/research/FlowHero";
-import { Timeline } from "../components/research/ResearchParts";
-import ResearchBody from "../components/sections/ResearchBody";
-import { pageMetadata } from "../lib/metadata";
+import PageHeader from "../components/PageHeader";
+import Figure from "../components/ui/Figure";
+import { ArrowLink } from "../components/ui/Links";
+import SpecList from "../components/ui/SpecList";
+import { momentByFile } from "../data/moments";
 import { research } from "../data/research";
+import { pageMetadata } from "../lib/metadata";
 import "../styles/pages.css";
-import "../styles/research.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Research",
+  title: "O-Wind, final-year project",
   description:
-    "Final year research by Anish Panthi: how the vent area and inlet-to-outlet vent ratio of an omnidirectional wind turbine affect its torque and power output.",
+    "O-Wind, Anish Panthi's final-year project: how the vent area and vent ratio of an omnidirectional wind turbine change its torque and power. Designed in SolidWorks, simulated in Ansys Fluent, defended.",
   path: "/research",
 });
 
+// The O-Wind study on one short page. The longer write-up components (components/research, sections/ResearchBody)
+// are kept in the repo but no longer shown.
+const photos = [
+  momentByFile("defended final year project.jpg"),
+  momentByFile("Presenting for research grant of O wind turbine at.jpg"),
+].filter((photo) => photo !== undefined);
+
 export default function ResearchPage() {
   return (
-    <main id="main-content" className="page rpage">
-      <FlowHero>
-        <p className="label page-head__crumb">
-          <Link href="/" className="text-link">
-            Home
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>Research</span>
-        </p>
-        <h1 id="research-title" className="rhero__title">
-          {research.title.split(" ").map((word, index) => (
-            <span key={index}>
-              {index > 0 && " "}
-              <span className="rhero__word">
-                <span style={{ "--i": index } as CSSProperties}>{word}</span>
-              </span>
-            </span>
-          ))}
-        </h1>
-        <p className="lede rhero__lede">{research.summary}</p>
-      </FlowHero>
+    <main id="main-content" className="page">
+      <PageHeader crumb="O-Wind" title="O-Wind, my final-year project" lede={research.summary} />
 
-      <div className="container">
-        <Timeline />
+      <div className="container fyp grid">
+        <aside className="col-rail fyp__rail">
+          <SpecList items={research.specs} />
+        </aside>
+
+        <div className="col-main fyp__main">
+          <Figure
+            src={research.hero.src}
+            alt={research.hero.alt}
+            width={research.hero.width}
+            height={research.hero.height}
+            ratio={`${research.hero.width} / ${research.hero.height}`}
+            plate="photo"
+            number="01"
+            caption={research.hero.caption}
+            sizes="(min-width: 64rem) 60vw, 100vw"
+            animate="photo"
+          />
+
+          <div className="prose fyp__question">
+            <p className="label">The question</p>
+            {research.question.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="fyp__photos">
+            {photos.map((photo, index) => (
+              <Figure
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                ratio="4 / 3"
+                objectPosition={photo.position}
+                number={String(index + 2).padStart(2, "0")}
+                caption={photo.caption}
+                sizes="(min-width: 64rem) 30vw, 100vw"
+                animate="photo"
+              />
+            ))}
+          </div>
+
+          <ArrowLink href="/projects">Back to all work</ArrowLink>
+        </div>
       </div>
-
-      <ResearchBody />
     </main>
   );
 }

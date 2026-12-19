@@ -36,9 +36,11 @@ export default function Lightbox({ title, photos, index, onIndexChange, onClose,
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.__lenis?.stop();
     dialogRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.__lenis?.start();
       opener?.focus();
     };
   }, []);
@@ -77,6 +79,7 @@ export default function Lightbox({ title, photos, index, onIndexChange, onClose,
     <div
       className={`lightbox${compact ? " lightbox--compact" : ""}`}
       role="dialog"
+      data-lenis-prevent=""
       aria-modal="true"
       aria-label={title}
       tabIndex={-1}

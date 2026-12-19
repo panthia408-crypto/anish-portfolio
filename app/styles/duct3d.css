@@ -1,0 +1,86 @@
+/* The 3D duct model, on the home page and on /duct. */
+
+/* Supply air is blue, as on an air-conditioning drawing. */
+.duct3d-box,
+.dsz {
+  --air: #2f7ba6;
+}
+
+.duct3d-box {
+  position: relative;
+  aspect-ratio: 8 / 5.4;
+}
+
+.duct3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.duct3d:active {
+  cursor: grabbing;
+}
+
+.duct3d-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.duct3d-tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms;
+}
+
+.duct3d-tags span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.3rem;
+  background: rgb(248 246 241 / 0.88);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* A short leader from the tag down to the duct. */
+.duct3d-tags span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 13px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.duct3d-tags .is-strong::after {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.duct3d-tags .is-strong {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 40rem) {
+  .duct3d-tags span:not(.is-strong) {
+    display: none;
+  }
+}

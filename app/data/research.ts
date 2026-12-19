@@ -17,7 +17,7 @@ export type ResearchImage = {
 export const research = {
   title: "How vent area and vent ratio change an omnidirectional wind turbine's power",
   summary:
-    "My final-year project at Thapathali Campus, IOE, supervised by Asst. Prof. Suman Acharya. A four-blade turbine that turns with wind from any direction. Now in design and CFD simulation; fabricated and documented by 15 Mangsir.",
+    "My final-year project at Thapathali Campus, IOE, supervised by Asst. Prof. Suman Acharya: a four-blade turbine that turns with wind from any direction, designed in SolidWorks, simulated in Ansys Fluent, and defended.",
 
   timeline: [
     { when: "6th semester, 2025", label: "Idea & scoping", state: "done" },
@@ -43,7 +43,7 @@ export const research = {
     { term: "Method", value: "CAD → CFD → fabrication → testing" },
     { term: "Tools", value: "SolidWorks, Ansys Fluent" },
     { term: "Model", value: "4-blade tetrahedron, Ø 334 mm" },
-    { term: "Status", value: "Baseline simulated, vent study next" },
+    { term: "Status", value: "Defended" },
   ],
 
   question: [

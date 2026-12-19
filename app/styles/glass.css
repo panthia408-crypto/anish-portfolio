@@ -1,0 +1,290 @@
+/* Liquid glass, for the two things that float: the dock and the search box. The middle is lightly frosted so it can be
+   read over anything; the rim is clear, and bends what passes behind it. useLens.ts adds the bending where the
+   browser can do it. Elsewhere the plain blur below stays. */
+
+.glass {
+  --frost: rgb(255 255 255 / 0.5);
+  --rim: rgb(255 255 255 / 0.9);
+  isolation: isolate;
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: 0 20px 44px -18px rgb(22 21 15 / 0.42), 0 2px 8px rgb(22 21 15 / 0.1);
+  -webkit-backdrop-filter: blur(7px) saturate(1.5);
+  backdrop-filter: blur(7px) saturate(1.5);
+}
+
+/* The frosted middle, fading out before the rim. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: var(--clear, 4px);
+  z-index: -1;
+  border-radius: calc(var(--round) - var(--clear, 4px));
+  background: var(--frost);
+  filter: blur(calc(var(--clear, 4px) * 0.8));
+  transition: background 320ms;
+}
+
+/* Light caught on the edge: bright where it faces the light, and again faintly on the far side. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--round);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 1px 1.5px 1px -0.5px var(--rim), inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.55), inset 0 -5px 10px -6px rgb(255 255 255 / 0.5), inset 0 0 0 1.5px rgb(22 21 15 / 0.05);
+  pointer-events: none;
+}
+
+.site-nav.is-scrolled:not(.is-open) {
+  background: rgb(243 240 234 / 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* ============ The dock ============ */
+
+/* No fade: a see-through parent would cut the glass off from the page behind it. */
+.dock {
+  position: fixed;
+  inset: auto 0 max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(calc(100% + 3rem));
+  transition: transform 700ms var(--ease-out), visibility 0s 700ms;
+}
+
+.dock.is-up {
+  visibility: visible;
+  transform: none;
+  transition: transform 700ms var(--ease-out), visibility 0s;
+}
+
+.dock__bar {
+  --round: 1.8rem;
+  --size: min(2.9rem, calc((100vw - 4.4rem) / 7));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem;
+  border-radius: var(--round);
+  color: #16150f;
+  pointer-events: auto;
+}
+
+/* Over a dark section the glass turns smoky and the icons turn light. */
+.dock__bar[data-over="dark"] {
+  --frost: rgb(18 17 16 / 0.62);
+  --rim: rgb(255 255 255 / 0.6);
+  color: #f6f2ea;
+}
+
+.dock li {
+  --swell: 0;
+  position: relative;
+}
+
+.dock li.dock__search {
+  margin-left: 0.3rem;
+  padding-left: 0.4rem;
+}
+
+.dock__search::before {
+  content: "";
+  position: absolute;
+  inset: 25% auto 25% 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.dock :is(a, button) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dock :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.dock svg {
+  width: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(calc(-3px * var(--swell))) scale(calc(1 + 0.3 * var(--swell)));
+  transition: transform 160ms ease-out;
+}
+
+/* A drop of clearer glass slides to the icon you point at, and rests on the page you are on. */
+.dock li.dock__drop {
+  position: absolute;
+  z-index: -1;
+  top: 0.35rem;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.9), inset 0 -2px 5px rgb(22 21 15 / 0.07), 0 2px 8px rgb(22 21 15 / 0.12);
+  opacity: 0;
+  transition: transform 460ms cubic-bezier(0.3, 1.3, 0.4, 1), opacity 260ms;
+}
+
+.dock__bar[data-over="dark"] .dock__drop {
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.35);
+}
+
+.dock__name {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.5rem;
+  background: #16150f;
+  color: #f3f0ea;
+  font-size: var(--step--2);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms, transform 160ms;
+  pointer-events: none;
+}
+
+.dock :is(a, button):focus-visible .dock__name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .dock :is(a, button):hover .dock__name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Out of the way while you type on a phone. */
+@media (max-width: 64rem) {
+  html:has(:is(input, textarea):focus) .dock {
+    transform: translateY(calc(100% + 3rem));
+  }
+}
+
+/* ============ Search ============ */
+
+.finder {
+  --round: 1.6rem;
+  --clear: 11px;
+  width: min(38rem, calc(100vw - 2rem));
+  margin: 14vh auto auto;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: var(--round);
+  color: #16150f;
+  overflow: hidden;
+}
+
+.finder.glass {
+  --frost: rgb(250 249 246 / 0.8);
+}
+
+.finder::backdrop {
+  background: rgb(22 21 15 / 0.16);
+}
+
+.finder input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 0;
+  background: none;
+  font-size: var(--step-1);
+  outline: none;
+}
+
+.finder input::placeholder {
+  color: #45433d;
+  opacity: 1;
+}
+
+.finder ul {
+  height: min(24rem, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.finder li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+
+.finder li > span + span {
+  overflow: hidden;
+  font-size: var(--step--1);
+  color: #45433d;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finder li > span:first-child {
+  flex: none;
+}
+
+.finder li[aria-selected="true"] {
+  background: rgb(22 21 15 / 0.1);
+}
+
+.finder[open] {
+  animation: finder-in 320ms var(--ease-out);
+}
+
+@keyframes finder-in {
+  from {
+    transform: translateY(-14px) scale(0.97);
+  }
+}
+
+/* Asked for less transparency (in Windows, also while saving battery): still glass, but with a much denser middle. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    --frost: rgb(250 249 246 / 0.8);
+  }
+
+  .dock__bar[data-over="dark"] {
+    --frost: rgb(18 17 16 / 0.84);
+  }
+
+  .finder.glass {
+    --frost: rgb(250 249 246 / 0.94);
+  }
+
+  .site-nav.is-scrolled:not(.is-open) {
+    background: rgb(243 240 234 / 0.94);
+  }
+}
+
+@media print {
+  .dock {
+    display: none !important;
+  }
+}

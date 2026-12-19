@@ -24,12 +24,22 @@ export default function ScrollAnimator() {
       { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
     );
 
+    // Streamed sections hydrate after this runs. Adding a class to one React hasn't hydrated yet makes its
+    // className mismatch the server HTML, so those wait until React has claimed them (it tags hydrated nodes).
+    const hydrated = (node: Element) => Object.keys(node).some((key) => key.startsWith("__reactFiber$"));
+    let retry = 0;
+
     const watch = (scope: ParentNode, firstPass: boolean) => {
       const nodes =
         scope instanceof Element && scope.matches("[data-animate]")
           ? [scope, ...scope.querySelectorAll("[data-animate]")]
           : [...scope.querySelectorAll("[data-animate]")];
-      const pending = nodes.filter((node) => !node.classList.contains("is-in"));
+      const waiting = nodes.filter((node) => !node.classList.contains("is-in") && !hydrated(node));
+      if (waiting.length) {
+        window.clearTimeout(retry);
+        retry = window.setTimeout(() => watch(document, false), 150);
+      }
+      const pending = nodes.filter((node) => !node.classList.contains("is-in") && hydrated(node));
       if (!firstPass) {
         pending.forEach((node) => io.observe(node));
         return;
@@ -57,6 +67,7 @@ export default function ScrollAnimator() {
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      window.clearTimeout(retry);
       io.disconnect();
       mo.disconnect();
     };

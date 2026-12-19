@@ -20,12 +20,23 @@ export type SoiesEvent = {
   photos: string[]; // file names on the SOIES Sanity CDN
 };
 
+// Photos that were renamed in public/soies/ (same bytes, a descriptive name). The old CDN ids stay in the data
+// below and resolve here, so nothing else has to change. Sizes are the real file sizes.
+const renamed: Record<string, { file: string; width: number; height: number }> = {
+  "ce5c800ac9d6f255a5799eee42775443fe8124a9-6000x4000.jpg": { file: "Our 18th SOIES Nepal committee.jpg", width: 2400, height: 1600 },
+  "e636c359c240969e68d4da9dfc5dc41fd04d1e60-6000x4000.jpg": { file: "IOE Dean revealing Industrial Vision 11 magazine..jpg", width: 2400, height: 1600 },
+  "bff31df7941dee9f853c77303247d5984667e065-5184x3456.jpg": { file: "Me giving certificate in MechTRIX to the winners of project demonstration.jpg", width: 2400, height: 1600 },
+};
+
 export function sanityImg(file: string): string {
-  return `/soies/${file}`;
+  const alias = renamed[file];
+  return alias ? `/soies/${encodeURIComponent(alias.file)}` : `/soies/${file}`;
 }
 
 /** Intrinsic size from the file name, which ends in "-WIDTHxHEIGHT.ext". */
 export function imageSize(file: string): { width: number; height: number } {
+  const alias = renamed[file];
+  if (alias) return { width: alias.width, height: alias.height };
   const match = file.match(/-(\d+)x(\d+)\.\w+$/);
   if (!match) throw new Error(`No size in image file name: ${file}`);
   return { width: Number(match[1]), height: Number(match[2]) };

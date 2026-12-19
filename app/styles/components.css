@@ -76,9 +76,10 @@
   opacity: 1;
 }
 
-/* Section: a numbered sheet */
+/* Section: a hairline, a small numbered label, and a large serif title. */
 
 .section {
+  position: relative;
   padding-block: var(--section-y);
 }
 
@@ -89,32 +90,40 @@
 .section__head {
   position: relative;
   padding-top: var(--space-5);
-  margin-bottom: var(--space-7);
-  row-gap: var(--space-3);
+  margin-bottom: clamp(var(--space-7), 7vw, var(--space-10));
+  row-gap: var(--space-5);
 }
 
 .section__rule {
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: var(--rule);
+  background: var(--rule-strong);
 }
 
 .section__label {
   grid-column: 1 / -1;
   display: flex;
-  gap: var(--space-3);
-  padding-top: 0.35em;
+  gap: var(--space-4);
+  padding-top: 0.9em;
+  color: var(--ink);
 }
 
 .section__num {
-  color: var(--ink);
+  color: var(--pencil);
+  font-variant-numeric: tabular-nums;
 }
 
 .section__title {
   grid-column: 1 / -1;
-  font-size: var(--step-3);
-  max-width: 22ch;
+  font-size: var(--step-4);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  max-width: 15ch;
+}
+
+.section__title em {
+  color: var(--accent);
 }
 
 @media (min-width: 64rem) {
@@ -147,7 +156,7 @@
 /* Placeholder annotation */
 
 .ph {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: 0.82em;
   font-style: normal;
   font-weight: 400;
@@ -282,23 +291,45 @@
 /* Buttons and links */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  min-height: 2.75rem;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius);
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-pill);
   font-family: var(--font-text);
   font-size: var(--step--1);
   font-weight: 500;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   border: 1px solid var(--ink);
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+    color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+
+/* A fill that rises from below on hover. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  transform: translateY(102%);
+  transition:
+    transform 700ms var(--ease-out),
+    border-radius 700ms var(--ease-out);
+}
+
+.btn:hover::before {
+  transform: none;
+  border-radius: 0;
 }
 
 .btn--solid {
@@ -307,73 +338,75 @@
 }
 
 .btn--solid:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: var(--on-ink);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn--outline {
   background: transparent;
   color: var(--ink);
+  border-color: var(--rule-strong);
 }
 
 .btn--outline:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .btn__glyph {
-  transition: transform var(--dur-ui) var(--ease);
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 
 .btn:hover .btn__glyph {
-  transform: translateY(2px);
+  transform: translateX(4px);
 }
 
+/* Underline that draws across from the left on hover. */
 .arrow-link {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4em;
+  gap: 0.45em;
   min-height: 1.5rem;
+  font-weight: 500;
 }
 
 .arrow-link__text {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: var(--pencil);
-  transition:
-    text-underline-offset var(--dur-fast) var(--ease),
-    text-decoration-color var(--dur-fast) var(--ease);
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 650ms var(--ease-out);
 }
 
 .arrow-link__glyph {
   display: inline-block;
-  transition: transform var(--dur-ui) var(--ease);
-}
-
-.arrow-link:hover {
-  color: var(--accent);
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 
 .arrow-link:hover .arrow-link__text {
-  text-decoration-color: currentColor;
-  text-underline-offset: 0.3em;
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 .arrow-link:hover .arrow-link__glyph {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .text-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-  text-decoration-color: var(--pencil);
+  text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color var(--dur-fast) var(--ease);
 }
 
 .text-link:hover {
-  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
@@ -387,7 +420,16 @@
   }
 
   html.reveal-ready [data-animate=""].is-in {
-    animation: reveal-up var(--dur-reveal) var(--ease) calc(var(--i, 0) * 70ms) backwards;
+    animation: reveal-up var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  /* Words: each word rises out of its own mask (see RevealText). */
+  html.reveal-ready [data-animate="words"]:not(.is-in) .rw > span {
+    transform: translateY(110%);
+  }
+
+  html.reveal-ready [data-animate="words"].is-in .rw > span {
+    animation: word-rise 1200ms var(--ease-out) calc(var(--d, 0ms) + var(--w, 0) * 28ms) backwards;
   }
 
   /* Photo and plot: the frame stays, the image inside wipes in and settles from a slight zoom.
@@ -446,7 +488,13 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(28px);
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(110%);
   }
 }
 
@@ -470,7 +518,7 @@
 
 @keyframes image-settle {
   from {
-    transform: scale(1.08);
+    transform: scale(1.14);
   }
 }
 
@@ -684,8 +732,10 @@
 
 .stat-strip__figure {
   font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 1;
+  font-size: var(--step-4);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 .stat-strip__label {
@@ -840,4 +890,17 @@
     opacity: 0;
     transform: scale(0.97);
   }
+}
+
+/* RevealText word masks */
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.rw > span {
+  display: inline-block;
 }
